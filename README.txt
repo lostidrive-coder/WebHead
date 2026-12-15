@@ -1,29 +1,41 @@
-WEBHEAD — Spider-Man Offline Reading Tracker
-=============================================
+WEBHEAD — Spider-Man Offline Reading Tracker (Version 0.3)
+==========================================================
 
-Files
-- index.html: app interface
-- reading-order.js: starter issue data
+WHAT'S NEW IN 0.3
+- Provider selector: choose the official Marvel catalogue, Marvel Comics app, or Offline only.
+- Each issue has a quick link to the selected provider.
+- Provider selection is independent of profiles, reading progress, favourites and notes.
+- Provider registry is separated into providers.js so additional lawful catalogue/reading providers can be added in future releases.
+- Updated service-worker cache version to ensure the new provider file is installed.
+
+FILES
+- index.html: app interface and local data handling
+- reading-order.js / reading-order.json: starter issue data
+- providers.js: supported provider registry
 - manifest.webmanifest + icons: iPhone home-screen metadata
 - sw.js: offline app-shell cache
 
-IMPORTANT iPHONE INSTALL
-A service worker (needed for reliable offline PWA use) requires a secure HTTPS origin.
-1. Put these files on a static HTTPS host you control (all files in the same folder).
-2. Open the HTTPS address in Safari on your iPhone while online.
-3. Tap Share -> Add to Home Screen.
-4. Launch WEBHEAD from the Home Screen once while online. The app shell is then cached.
-5. Open it once in Airplane Mode to verify offline launch.
+IPHONE INSTALL / UPDATE
+1. Host all files in this folder together on a static HTTPS host.
+2. Open the site in Safari while online.
+3. For a new install: Share -> Add to Home Screen. For an update: open the hosted site in Safari and reload, then relaunch the Home Screen app.
+4. Launch WEBHEAD online once after each update so the new app shell is cached.
+5. Test in Airplane Mode.
 
-Progress is stored in Safari IndexedDB on that iPhone. It does not sync automatically to other devices.
-Use Backup & tools -> Export backup regularly. Restore from the JSON file on the same or another installation.
+DATA AND PRIVACY
+- Profiles, reading progress, favourites and notes are stored locally in Safari IndexedDB on this iPhone.
+- Provider selection is stored locally in browser storage.
+- No account, analytics service or remote sync is included.
+- Export a JSON backup regularly. Restoring a backup replaces the current profiles.
+- Clearing Safari website data may remove local progress. Keep backups somewhere safe.
 
 STARTER DATA
-This build includes the 30 starter entries, not a verified complete chronology. It is a functional starter, not the complete 1,256-entry order. Import a JSON array to replace the reading-order list. Each item should contain:
+This build includes 30 starter entries, not a verified complete chronology. Import a JSON array of issues to replace the reading-order list. Each item should contain:
 {"title":"Amazing Spider-Man #1","year":"1963","note":"optional note","series":"Amazing Spider-Man"}
+Keep issue titles stable between data updates to preserve matching progress. A future release should move to permanent issue IDs for stronger compatibility.
 
-PERFORMANCE
-The app renders only the filtered list and stores profile data in IndexedDB. The UI has no external runtime libraries or remote fonts. External links naturally need internet.
+PROVIDERS
+The provider selector currently supports official Marvel information/reading destinations and Offline only. The connection check only reports device network status; it cannot guarantee a provider is online or that a specific issue is available. Provider definitions live in providers.js. Add future providers only when their catalogue/reading links are authorised and stable.
 
-COPYRIGHT
-No comic book pages or scans are bundled. The external resource points to Marvel’s official comics catalogue rather than an unauthorised scan source. This is an independent reading-progress tool and is not affiliated with Marvel or Comic Book Reading Orders.
+COPYRIGHT / STATUS
+No comic pages or scans are bundled. WEBHEAD is an independent fan-made progress tracker, not affiliated with Marvel or any reading-order website. The 30-item starter list is not a complete or verified chronology.
