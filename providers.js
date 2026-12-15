@@ -1,11 +1,11 @@
-/* WEBHEAD provider registry. Add supported, lawful catalogues here in future releases.
-   `search`, when supplied, is a URL prefix followed by an encoded issue title. */
+/* WEBHEAD provider registry. Only add legitimate catalogues and authorised reading services.
+   `search` is a URL prefix followed by an encoded series + issue + year query. */
 window.WEBHEAD_PROVIDERS = [
   {
     id: 'marvel-catalogue',
     name: 'Marvel official catalogue',
     kind: 'metadata',
-    description: 'Official Marvel series and issue information. Reading availability varies by title and region.',
+    description: 'Official Marvel catalogue search. Issue information and availability vary by title and region.',
     url: 'https://www.marvel.com/comics',
     search: 'https://www.marvel.com/search?query=',
     available: true
@@ -14,16 +14,16 @@ window.WEBHEAD_PROVIDERS = [
     id: 'marvel-comics-app',
     name: 'Marvel Comics app',
     kind: 'reading',
-    description: 'Marvel’s current digital comics app. App availability, subscriptions and catalogue access are controlled by Marvel.',
+    description: 'Marvel’s digital comics destination. This opens the service; WEBHEAD cannot guarantee a particular issue is available.',
     url: 'https://www.marvelcomicsapp.com/explore',
-    search: 'https://www.marvelcomicsapp.com/explore',
+    search: '',
     available: true
   },
   {
     id: 'offline',
     name: 'Offline only',
     kind: 'offline',
-    description: 'No external provider. Use your imported reading-order data and local tracking only.',
+    description: 'No external provider. Use imported reading-order data and local tracking only.',
     url: '',
     search: '',
     available: true
