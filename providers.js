@@ -1,4 +1,5 @@
-/* WEBHEAD provider registry. Add supported, lawful catalogues here in future releases. */
+/* WEBHEAD provider registry. Add supported, lawful catalogues here in future releases.
+   `search`, when supplied, is a URL prefix followed by an encoded issue title. */
 window.WEBHEAD_PROVIDERS = [
   {
     id: 'marvel-catalogue',
