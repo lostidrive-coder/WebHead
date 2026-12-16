@@ -1,81 +1,72 @@
-WEBHEAD — UNIVERSAL MEDIA READING PLATFORM
-===========================================
+WEBHEAD Universal Platform v1.4
+================================
 
-VERSION 1.1 — UNIVERSAL PLATFORM FOUNDATION
+MAIN CHANGE: portable provider packs
+------------------------------------
+Import a generic JSON file containing one or more provider definitions. Export the
+provider pack independently of your WEBHEAD catalogue, profiles, guides and progress.
+Replace or disable a provider without changing any core reading data.
 
-WHAT WEBHEAD IS BECOMING
-WEBHEAD is intended to be a platform for enjoying and tracking sequential media: comics, manga, manhwa, webcomics, graphic novels and other formats. Spider-Man is the initial sample catalogue only. The platform should not be tied to Marvel, DC, a single publisher, one language, one numbering scheme or one reading direction.
+Supported provider kinds:
+- web-search: HTTPS website plus a {query} search URL template.
+- web-link: HTTPS website link only.
+- opds: OPDS catalogue endpoint declaration (OPDS 1.x/2.0 metadata).
 
-The architecture separates:
-1. Platform: profiles, settings, backups, reader, offline storage and providers.
-2. Catalogue: works, series, volumes, issues, chapters, editions, creators and metadata.
-3. Reading paths: publication order, chronology, publisher guides, crossover guides, custom paths and community-submitted guides.
-4. Reading state: each profile's own progress, favourites, notes, collection and history.
+Replacement groups let you keep several alternatives together. This release uses
+manual selection: if one source changes or stops working, disable it and select another.
+The app never changes a catalogue item's ID or reading progress when providers change.
 
-VERSION 1.1 FEATURES
-- Rebrands the app as a universal media platform.
-- Adds per-profile imported reading guides. Each guide references existing catalogue entries by stable UID and can carry section labels, notes and optional choice-group labels.
-- Lets the active profile select a guide, export it or return to the default catalogue order.
-- Adds a provider extension foundation based on JSON manifests. Custom provider definitions are data-only HTTPS destinations/search templates.
-- Provider-supplied JavaScript is never executed. Android APK extensions are not compatible with this iPhone PWA and are not loaded.
-- Adds export and removal for custom provider definitions.
-- Preserves the existing IndexedDB database, profiles, reading state, PDFs and backups.
+GENERIC JSON IMPORT
+-------------------
+Use provider-template.json as the starting point. You can:
+- import a provider pack with multiple providers;
+- import a single provider object;
+- import an array of provider objects;
+- export your current provider pack and edit it elsewhere.
 
-READING GUIDE FORMAT
-A guide is a JSON object. Every UID must already exist in the local catalogue. Example:
+The importer validates required fields, IDs, URL schemes, supported kinds and search
+templates. It rejects javascript:, data:, file: and non-HTTPS remote URLs. It never
+executes code contained in a JSON file.
 
-{
-  "format": "WEBHEAD-READING-GUIDE",
-  "version": 1,
-  "title": "Example reading path",
-  "description": "A user-created order",
-  "source": "User supplied",
-  "entries": [
-    {"uid": "existing-catalogue-uid-1", "section": "Part 1", "note": ""},
-    {"uid": "existing-catalogue-uid-2", "section": "Part 1", "note": "Optional context"}
-  ]
-}
+IMPORTANT LIMITATION
+--------------------
+There is no universal adapter that can make every arbitrary website searchable or
+readable. Website layouts, APIs, authentication and permissions differ. Generic web
+providers can open a site and construct its documented search URL. OPDS providers
+declare standard catalogue feeds, but live feed retrieval/reading is not implemented
+in this release. A website-specific connector must use a documented, permitted API or
+a supported standard and remain separate from WEBHEAD core.
 
-A guide cannot silently invent or import missing catalogue records. Import the catalogue entries first, then import the guide. Guides are stored within the active profile; reading progress remains keyed to stable catalogue UIDs.
+OPDS 2.0 is a standard JSON catalogue format. A provider can declare an OPDS endpoint;
+actual feed parsing, pagination and reader integration are future work.
 
-PROVIDER MANIFEST FORMAT
-A provider is a trusted destination definition, not an executable extension. Example:
+PRESERVED CORE
+--------------
+Profiles, catalogue records, guides, per-profile progress, reading sessions, manual
+position, notes, history and backups are stored separately from provider definitions.
+Importing providers updates only the provider registry. Full backups remain available.
 
-{
-  "id": "example-catalogue",
-  "name": "Example official catalogue",
-  "kind": "metadata",
-  "description": "Official catalogue search",
-  "url": "https://example.org/catalogue",
-  "search": "https://example.org/search?q={query}"
-}
+SAFETY / PRIVACY
+----------------
+- No remote JavaScript or executable provider extensions.
+- No scraping or access-control bypass.
+- No passwords, cookies or access tokens stored in provider JSON.
+- Only use providers for authorised catalogues, licensed services, public-domain works,
+  or personal/self-hosted libraries you control.
+- Provider JSON is data, not trusted code.
 
-Allowed kinds: metadata, reading, personal-server, catalogue.
-Only HTTPS URLs are accepted. Search templates may use {query}. Never include passwords or API keys in manifests. Do not import manifests from unknown sources. This version does not run remote code, scrape websites, access credentials, or download comic files.
+UPDATE
+------
+1. Export a full v1.3 backup and provider pack.
+2. Keep the v1.3 ZIP as rollback.
+3. Replace hosted app files with this release.
+4. Refresh the site online, then relaunch the Home Screen app.
+5. Check profiles, progress, guides, sessions and provider imports.
+6. Export a fresh v1.4 backup after confirming the migration.
 
-METADATA DIRECTION
-- COMET: comics-industry product metadata standard.
-- ComicInfo.xml: metadata embedded in locally held comic archives.
-- OPDS: catalogue and acquisition interoperability.
-These are reference points, not claims that all formats are already implemented.
-
-KNOWN LIMITS
-- The included Spider-Man chronology remains a 133-entry starter dataset, not a complete chronology.
-- Guide import/export is implemented; branching guide navigation, community sharing, ratings, moderation and versioned guide updates are future work.
-- The catalogue is still based on the original issue-list model. A full universal work/series/volume/issue/chapter database requires a later migration.
-- Providers are link/search manifests only; no arbitrary code execution or automated content retrieval.
-- No page-level progress detection for external readers.
-- Offline PDFs are still separate from JSON profile backups.
-- iOS may evict local browser data. Keep backups and export PDFs individually.
-
-UPDATING ON IPHONE
-1. Export your existing WEBHEAD backup and separately export saved PDFs.
-2. Extract this ZIP.
-3. Replace the files in the root of your existing HTTPS hosting repository.
-4. Keep the same site URL and repository.
-5. Open the site in Safari while online, reload, then relaunch the Home Screen app.
-6. Check profiles, progress, PDFs and provider settings.
-7. Test offline mode after a successful online load.
-
-TESTING STATUS
-The archive and JavaScript syntax should be checked before deployment. This build has not been physically tested on an iPhone. Keep the v1.0 ZIP and a fresh profile backup so you can roll back if needed.
+v1.4 limitations:
+- No full CBZ/CBR/EPUB/PDF image reader.
+- No page auto-detection or automatic completion.
+- No live OPDS feed browsing or download manager.
+- No cloud sync, community guide moderation or account authentication.
+- No physical iPhone/Safari testing in this build.

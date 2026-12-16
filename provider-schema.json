@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://webhead.example/schemas/provider-v1.schema.json",
+  "title": "WEBHEAD Provider Pack v1",
+  "type": "object",
+  "required": [
+    "format",
+    "formatVersion",
+    "providers"
+  ],
+  "properties": {
+    "format": {
+      "const": "webhead-provider-pack"
+    },
+    "formatVersion": {
+      "const": 1
+    },
+    "providers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "kind"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9._-]+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "web-search",
+              "web-link",
+              "opds"
+            ]
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "websiteUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "searchTemplate": {
+            "type": "string"
+          },
+          "catalogueUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "standard": {
+            "enum": [
+              "web",
+              "opds-1.x",
+              "opds-2.0",
+              "custom-link"
+            ]
+          },
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "search",
+                "open-website",
+                "catalogue-feed"
+              ]
+            }
+          },
+          "contentRights": {
+            "enum": [
+              "authorised-or-personal",
+              "public-domain",
+              "licensed"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "replacementGroups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "providerIds",
+          "strategy"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "providerIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "strategy": {
+            "enum": [
+              "manual"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

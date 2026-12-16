@@ -1,0 +1,52 @@
+{
+  "$schema": "https://webhead.example/schemas/provider-v1.schema.json",
+  "format": "webhead-provider-pack",
+  "formatVersion": 1,
+  "providers": [
+    {
+      "id": "example-official-catalogue",
+      "name": "Example Official Catalogue",
+      "description": "Replace this example with an authorised catalogue or personal library.",
+      "kind": "web-search",
+      "enabled": true,
+      "priority": 1,
+      "websiteUrl": "https://example.org/",
+      "searchTemplate": "https://example.org/search?q={query}",
+      "catalogueUrl": "",
+      "standard": "web",
+      "capabilities": [
+        "search",
+        "open-website"
+      ],
+      "contentRights": "authorised-or-personal",
+      "notes": "A link/search profile only. It does not scrape pages or execute remote code."
+    },
+    {
+      "id": "example-opds-library",
+      "name": "Example OPDS Library",
+      "description": "Example configuration for an OPDS 2.0 catalogue you are authorised to use.",
+      "kind": "opds",
+      "enabled": false,
+      "priority": 2,
+      "websiteUrl": "https://library.example.org/",
+      "searchTemplate": "",
+      "catalogueUrl": "https://library.example.org/opds.json",
+      "standard": "opds-2.0",
+      "capabilities": [
+        "catalogue-feed"
+      ],
+      "contentRights": "authorised-or-personal",
+      "notes": "Feed connection requires a compatible server and browser CORS support."
+    }
+  ],
+  "replacementGroups": [
+    {
+      "id": "general-search",
+      "name": "General search alternatives",
+      "providerIds": [
+        "example-official-catalogue"
+      ],
+      "strategy": "manual"
+    }
+  ]
+}
