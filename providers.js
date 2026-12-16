@@ -1,31 +1,7 @@
-/* WEBHEAD provider registry. Only add legitimate catalogues and authorised reading services.
-   `search` is a URL prefix followed by an encoded series + issue + year query. */
+/* WEBHEAD built-in data-only provider destinations.
+   Custom providers are imported as JSON manifests; remote JavaScript is never executed. */
 window.WEBHEAD_PROVIDERS = [
-  {
-    id: 'marvel-catalogue',
-    name: 'Marvel official catalogue',
-    kind: 'metadata',
-    description: 'Official Marvel catalogue search. Issue information and availability vary by title and region.',
-    url: 'https://www.marvel.com/comics',
-    search: 'https://www.marvel.com/search?query=',
-    available: true
-  },
-  {
-    id: 'marvel-comics-app',
-    name: 'Marvel Comics app',
-    kind: 'reading',
-    description: 'Marvel’s digital comics destination. This opens the service; WEBHEAD cannot guarantee a particular issue is available.',
-    url: 'https://www.marvelcomicsapp.com/explore',
-    search: '',
-    available: true
-  },
-  {
-    id: 'offline',
-    name: 'Offline only',
-    kind: 'offline',
-    description: 'No external provider. Use imported reading-order data and local tracking only.',
-    url: '',
-    search: '',
-    available: true
-  }
+  {id:'marvel-catalogue',name:'Marvel official catalogue',kind:'metadata',description:'Official Marvel catalogue search. Availability varies by title and region.',url:'https://www.marvel.com/comics',search:'https://www.marvel.com/search?query={query}',available:true},
+  {id:'marvel-comics-app',name:'Marvel digital comics',kind:'reading',description:'Official Marvel digital comics destination.',url:'https://www.marvel.com/comics',search:'',available:true},
+  {id:'offline',name:'Offline only',kind:'offline',description:'Use imported catalogues, local files and saved progress without an external provider.',url:'',search:'',available:true}
 ];
